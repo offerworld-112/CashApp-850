@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashApp $850 Gift Card Giveaway</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        cashapp: '#00D24A',
+                        cashdark: '#00A83A',
+                        gold: '#C7A368',
+                        golddark: '#8a7044',
+                        surface: '#0C0C0C',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background: #050505; color: #fff; font-family: 'Inter', sans-serif; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0C0C0C; }
+        ::-webkit-scrollbar-thumb { background: #C7A368; border-radius: 3px; }
+
+        /* Noise overlay */
+        .noise::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Stagger children */
+        .stagger > * { transition-delay: calc(var(--i, 0) * 0.1s); }
+
+        /* Countdown pulse */
+        @keyframes countdownPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(199, 163, 104, 0.4); }
+            50% { box-shadow: 0 0 20px 4px rgba(199, 163, 104, 0.15); }
+        }
+        .countdown-card { animation: countdownPulse 2s ease-in-out infinite; }
+
+        /* Float animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        .float-anim { animation: float 4s ease-in-out infinite; }
+
+        /* Glow */
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        .glow-pulse { animation: glowPulse 3s ease-in-out infinite; }
+
+        /* Shine sweep */
+        @keyframes shineSweep {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+        .shine-btn { position: relative; overflow: hidden; }
+        .shine-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.15), transparent);
+            transform: skewX(-20deg);
+            transition: none;
+        }
+        .shine-btn:hover::after {
+            animation: shineSweep 0.8s ease-in-out;
+        }
+
+        /* Star rating */
+        .star { color: #C7A368; }
+
+        /* FAQ */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+        }
+        .faq-answer.open {
+            max-height: 300px;
+            padding-top: 12px;
+            padding-bottom: 4px;
+        }
+        .faq-icon { transition: transform 0.3s ease; }
+        .faq-icon.rotated { transform: rotate(45deg); }
+
+        /* Card hover */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(199, 163, 104, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(199, 163, 104, 0.05);
+        }
+
+        /* Progress bar fill */
+        @keyframes fillBar {
+            from { width: 0%; }
+            to { width: 73%; }
+        }
+
+        /* Toast */
+        .toast {
+            transform: translateX(120%);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Comment slide */
+        .comment-item {
+            transition: all 0.3s ease;
+        }
+        .comment-item:hover {
+            background: rgba(255,255,255,0.03);
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #C7A368, #e8d5a8, #C7A368);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .green-gradient-text {
+            background: linear-gradient(135deg, #00D24A, #66e88a, #00D24A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Image hover */
+        .img-hover {
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: grayscale(30%);
+        }
+        .img-hover:hover {
+            filter: grayscale(0%);
+            transform: scale(1.03);
+        }
+
+        /* Number counter */
+        .counter-glow {
+            text-shadow: 0 0 40px rgba(199, 163, 104, 0.3);
+        }
+    </style>
+</head>
+<body class="noise">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed top-24 right-6 z-[100] bg-cashapp/10 border border-cashapp/30 backdrop-blur-md rounded-lg px-5 py-3 flex items-center gap-3">
+        <iconify-icon icon="mdi:check-circle" class="text-cashapp text-xl"></iconify-icon>
+        <span id="toastMsg" class="text-sm text-neutral-200">Action completed!</span>
+    </div>
+
+    <!-- ========== COUNTDOWN BAR ========== -->
+    <div class="fixed top-0 left-0 w-full z-[60] bg-gradient-to-r from-gold/10 via-gold/5 to-gold/10 border-b border-gold/20 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs sm:text-sm">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                </span>
+                <span class="text-neutral-300">Giveaway ends in:</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="countdown-card bg-gold/10 border border-gold/30 rounded-md px-3 py-1 text-center min-w-[52px]">
+                    <div id="cd-days" class="text-lg font-bold font-display text-gold">01</div>
+                    <div class="text-[9px] uppercase tracking-widest text-gold/60">Days</div>
+                </div>
+                <span class="text-gold/40 font-bold">:</span>
+                <div class="countdown-card bg-gold/10 border border-gold/30 rounded-md px-3 py-1 text-center min-w-[52px]">
+                    <div id="cd-hours" class="text-lg font-bold font-display text-gold">23</div>
+                    <div class="text-[9px] uppercase tracking-widest text-gold/60">Hours</div>
+                </div>
+                <span class="text-gold/40 font-bold">:</span>
+                <div class="countdown-card bg-gold/10 border border-gold/30 rounded-md px-3 py-1 text-center min-w-[52px]">
+                    <div id="cd-mins" class="text-lg font-bold font-display text-gold">45</div>
+                    <div class="text-[9px] uppercase tracking-widest text-gold/60">Mins</div>
+                </div>
+                <span class="text-gold/40 font-bold">:</span>
+                <div class="countdown-card bg-gold/10 border border-gold/30 rounded-md px-3 py-1 text-center min-w-[52px]">
+                    <div id="cd-secs" class="text-lg font-bold font-display text-gold">00</div>
+                    <div class="text-[9px] uppercase tracking-widest text-gold/60">Secs</div>
+                </div>
+            </div>
+            <div class="text-xs text-neutral-500 hidden sm:block">
+                <span id="spots-left" class="text-gold font-semibold">127</span> spots remaining
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== HEADER ========== -->
+    <header id="header" class="fixed top-[52px] left-0 w-full z-50 transition-all duration-500">
+        <br>
+        
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-lg bg-cashapp flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+                    <iconify-icon icon="simple-icons:cashapp" class="text-black text-lg"></iconify-icon>
+                </div>
+                <span class="font-display font-bold text-lg tracking-tight">CashApp<span class="text-gold">Giveaway</span></span>
+            </a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="https://www.af9m8trk.com/S1C11N8N/5JY122KX/?s1=parvin" class="text-sm text-neutral-400 hover:text-gold transition-colors duration-300 relative group">
+                    How It Works
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#reviews" class="text-sm text-neutral-400 hover:text-gold transition-colors duration-300 relative group">
+                    Reviews
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#faq" class="text-sm text-neutral-400 hover:text-gold transition-colors duration-300 relative group">
+                    FAQ
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="https://www.af9m8trk.com/S1C11N8N/5JY122KX/?s1=parvin" class="shine-btn bg-gold text-black px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-golddark transition-colors duration-300">
+                    Claim Now
+                </a>
+            </nav>
+            <button id="mobileMenuBtn" class="md:hidden text-neutral-300 hover:text-gold transition-colors">
+                <iconify-icon icon="mdi:menu" class="text-2xl"></iconify-icon>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-surface/95 backdrop-blur-xl border-t border-white/5">
+            <div class="px-6 py-6 flex flex-col gap-4">
+                <a href="https://www.af9m8trk.com/S1C11N8N/5JY122KX/?s1=parvin" class="text-neutral-300 hover:text-gold transition-colors py-2 mobile-link">How It Works</a>
+                <a href="#reviews" class="text-neutral-300 hover:text-gold transition-colors py-2 mobile-link">Reviews</a>
+                <a href="#faq" class="text-neutral-300 hover:text-gold transition-colors py-2 mobile-link">FAQ</a>
+                <a href="https://www.af9m8trk.com/S1C11N8N/5JY122KX/?s1=parvin" class="bg-gold text-black px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-widest text-center mobile-link">Claim Now</a>
+            </div>
+        </div>
+        <br>
+        <br>
+    </header>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="relative min-h-screen flex items-center justify-center pt-32 pb-20 px-6 overflow-hidden">
+        <!-- Background effects -->
+        <div class="absolute inset-0">
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-cashapp/5 blur-[120px] glow-pulse"></div>
+            <div class="absolute bottom-0 left-1/4 w-[400px] h-[400px] rounded-full bg-gold/5 blur-[100px] glow-pulse" style="animation-delay: 1.5s;"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto w-full">
+            <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <!-- Left Content -->
+                <div class="text-center md:text-left">
+                    <div class="reveal inline-flex items-center gap-2 bg-gold/10 border border-gold/20 rounded-full px-4 py-1.5 mb-8">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cashapp opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-cashapp"></span>
+                        </span>
+                        <span class="text-xs font-medium text-gold tracking-wide">Limited Time Offer — June 2025</span>
+                    </div>
+
+                    <h1 class="reveal font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[0.95] tracking-tight mb-6" style="transition-delay: 0.1s;">
+                        Win a<br>
+                        <span class="gradient-text">$850 CashApp</span><br>
+                        Gift Card
+                    </h1>
+
+                    <p class="reveal text-neutral-400 text-base sm:text-lg leading-relaxed max-w-md mx-auto md:mx-0 mb-10" style="transition-delay: 0.2s;">
+                        Enter our exclusive giveaway for a chance to win $850 credited directly to your CashApp account. No purchase necessary.
+                    </p>
+
+                    <div class="reveal flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start" style="transition-delay: 0.3s;">
+                        <a href="https://www.af9m8trk.com/S1C11N8N/5JY122KX/?s1=parvin" class="shine-btn w-full sm:w-auto bg-cashapp text-black px-8 py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:bg-cashdark transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(0,210,74,0.3)] text-center">
+                            Enter Giveaway
+                        </a>
+                        <a href="https://www.af9m8trk.com/S1C11N8N/5JY122KX/?s1=parvin" class="w-full sm:w-auto border border-white/10 text-white px-8 py-4 rounded-xl font-medium text-sm uppercase tracking-widest hover:border-gold/30 hover:text-gold transition-all duration-300 text-center">
+                            Learn More
+                        </a>
+                    </div>
+
+                    <!-- Trust badges -->
+                    <div class="reveal flex items-center gap-6 mt-10 justify-center md:justify-start" style="transition-delay: 0.4s;">
+                        <div class="flex items-center gap-1.5">
+                            <iconify-icon icon="mdi:shield-check" class="text-cashapp text-lg"></iconify-icon>
+                            <span class="text-xs text-neutral-500">Verified</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <iconify-icon icon="mdi:lock-outline" class="text-cashapp text-lg"></iconify-icon>
+                            <span class="text-xs text-neutral-500">Secure</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <iconify-icon icon="mdi:account-group" class="text-cashapp text-lg"></iconify-icon>
+                            <span class="text-xs text-neutral-500">48.2K Entries</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right - Card Image -->
+                <div class="reveal-scale flex justify-center" style="transition-delay: 0.2s;">
+                    <div class="relative float-anim">
+                        <!-- Glow behind card -->
+                        <div class="absolute inset-0 bg-cashapp/20 blur-[60px] rounded-full scale-75"></div>
+                        <!-- Card -->
+                        <div class="relative w-[340px] sm:w-[400px] rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-[#1a1a2e] to-[#0a0a0a] shadow-2xl">
+                            <img src="https://picsum.photos/seed/cashapp-card-hero/400/250.jpg" alt="CashApp Gift Card" class="w-full h-[180px] object-cover opacity-60">
+                            <div class="absolute top-4 left-4 bg-cashapp/90 text-black text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Giveaway</div>
+                            <div class="absolute top-4 right-4 bg-red-500/90 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full flex items-center gap-1">
+                                <span class="relative flex h-1.5 w-1.5">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
+                                </span>
+                                Live
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-10 h-10 rounded-full bg-cashapp flex items-center justify-center">
+                                        <iconify-icon icon="simple-icons:cashapp" class="text-black text-xl"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <div class="font-display font-bold text-sm">CashApp Gift Card</div>
+                                        <div class="text-xs text-neutral-500">Digital Delivery</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-end justify-between mb-4">
+                                    <div>
+                                        <div class="text-xs text-neutral-500 mb-1">Prize Value</div>
+                                        <div class="font-display text-4xl font-bold green-gradient-text">$850</div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-xs text-neutral-500 mb-1">Winners</div>
+                                        <div class="font-display text-2xl font-bold text-gold">3</div>
+                                    </div>
+                                </div>
+                                <div class="w-full bg-white/5 rounded-full h-2 mb-2">
+                                    <div class="bg-gradient-to-r from-cashapp to-gold h-2 rounded-full" style="width: 73%; animation: fillBar 2s ease-out forwards;"></div>
+                                </div>
+                                <div class="flex justify-between text-[10px] text-neutral-500">
+                                    <span>73% claimed</span>
+                                    <span>127 spots left</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+            <span class="text-[10px] uppercase tracking-[0.3em] text-neutral-500">Scroll</span>
+            <div class="w-5 h-8 border border-white/20 rounded-full flex justify-center pt-1.5">
+                <div class="w-1 h-2 bg-gold/60 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MONTHLY USERS SECTION ========== -->
+    <section class="py-24 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-gold/[0.02] to-transparent"></div>
+        <div class="relative max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-gold mb-4">Trusted Community</p>
+                <h2 class="reveal font-display text-4xl sm:text-5xl font-bold tracking-tight" style="transition-delay: 0.1s;">
+                    Monthly <span class="gradient-text">Active Users</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="reveal card-hover bg-surface rounded-2xl p-6 text-center" style="--i:0">
+                    <div class="text-3xl sm:text-4xl font-display font-bold gradient-text counter-glow mb-2" data-target="53000" data-suffix="+">0</div>
+                    <div class="text-xs text-neutral-500 uppercase tracking-widest">Monthly Entries</div>
+                </div>
+                <div class="reveal card-hover bg-surface rounded-2xl p-6 text-center" style="--i:1">
+                    <div class="text-3xl sm:text-4xl font-display font-bold green-gradient-text mb-2" data-target="1247" data-suffix="">0</div>
+                    <div class="text-xs text-neutral-500 uppercase tracking-widest">Winners This Year</div>
+                </div>
+                <div class="reveal card-hover bg-surface rounded-2xl p-6 text-center" style="--i:2">
+                    <div class="text-3xl sm:text-4xl font-display font-bold gradient-text mb-2" data-target="850000" data-suffix="$">0</div>
+                    <div class="text-xs text-neutral-500 uppercase tracking-widest">Total Prize Value</div>
+                </div>
+                <div class="reveal card-hover bg-surface rounded-2xl p-6 text-center" style="--i:3">
+                    <div class="text-3xl sm:text-4xl font-display font-bold green-gradient-text mb-2" data-target="98" data-suffix="%">0</div>
+                    <div class="text-xs text-neutral-500 uppercase tracking-widest">Satisfaction Rate</div>
+                </div>
+            </div>
+
+            <!-- User avatars -->
+            <div class="reveal flex items-center justify-center mt-12 gap-3" style="transition-delay: 0.3s;">
+                <div class="flex -space-x-3">
+                    <img src="https://picsum.photos/seed/user1-face/40/40.jpg" class="w-10 h-10 rounded-full border-2 border-[#050505] object-cover">
+                    <img src="https://picsum.photos/seed/user2-face/40/40.jpg" class="w-10 h-10 rounded-full border-2 border-[#050505] object-cover">
+                    <img src="https://picsum.photos/seed/user3-face/40/40.jpg" class="w-10 h-10 rounded-full border-2 border-[#050505] object-cover">
+                    <img src="https://picsum.photos/seed/user4-face/40/40.jpg" class="w-10 h-10 rounded-full border-2 border-[#050505] object-cover">
+                    <img src="https://picsum.photos/seed/user5-face/40/40.jpg" class="w-10 h-10 rounded-full border-2 border-[#050505] object-cover">
+                    <div class="w-10 h-10 rounded-full border-2 border-[#050505] bg-gold/20 flex items-center justify-center text-[10px] font-bold text-gold">+53K</div>
+                </div>
+                <span class="text-sm text-neutral-400">joined this month</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section id="how" class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-gold mb-4">Simple Process</p>
+                <h2 class="reveal font-display text-4xl sm:text-5xl font-bold tracking-tight" style="transition-delay: 0.1s;">
+                    How It <span class="gradient-text">Works</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="reveal card-hover bg-surface rounded-2xl p-8 relative group" style="--i:0">
+                    <div class="absolute top-6 right-6 text-6xl font-display font-bold text-white/[0.03]">01</div>
+                    <div class="w-14 h-14 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors duration-300">
+                        <iconify-icon icon="mdi:account-plus-outline" class="text-gold text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Enter Your Details</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed">Fill out the entry form with your name, email, and CashApp $Cashtag to participate in the giveaway.</p>
+                </div>
+                <div class="reveal card-hover bg-surface rounded-2xl p-8 relative group" style="--i:1">
+                    <div class="absolute top-6 right-6 text-6xl font-display font-bold text-white/[0.03]">02</div>
+                    <div class="w-14 h-14 rounded-xl bg-cashapp/10 border border-cashapp/20 flex items-center justify-center mb-6 group-hover:bg-cashapp/20 transition-colors duration-300">
+                        <iconify-icon icon="mdi:share-variant-outline" class="text-cashapp text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Share With Friends</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed">Share the giveaway link with friends to earn bonus entries and increase your chances of winning.</p>
+                </div>
+                <div class="reveal card-hover bg-surface rounded-2xl p-8 relative group" style="--i:2">
+                    <div class="absolute top-6 right-6 text-6xl font-display font-bold text-white/[0.03]">03</div>
+                    <div class="w-14 h-14 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors duration-300">
+                        <iconify-icon icon="mdi:cash-check" class="text-gold text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Receive $850</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed">Winners are randomly selected and the $850 gift card is credited directly to their CashApp account instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 5-STAR REVIEWS ========== -->
+    <section id="reviews" class="py-24 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-cashapp/[0.02] to-transparent"></div>
+        <div class="relative max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-gold mb-4">Testimonials</p>
+                <h2 class="reveal font-display text-4xl sm:text-5xl font-bold tracking-tight" style="transition-delay: 0.1s;">
+                    What <span class="gradient-text">Winners</span> Say
+                </h2>
+                <div class="reveal flex items-center justify-center gap-1 mt-4" style="transition-delay: 0.15s;">
+                    <iconify-icon icon="mdi:star" class="star text-xl"></iconify-icon>
+                    <iconify-icon icon="mdi:star" class="star text-xl"></iconify-icon>
+                    <iconify-icon icon="mdi:star" class="star text-xl"></iconify-icon>
+                    <iconify-icon icon="mdi:star" class="star text-xl"></iconify-icon>
+                    <iconify-icon icon="mdi:star" class="star text-xl"></iconify-icon>
+                    <span class="text-sm text-neutral-400 ml-2">4.9/5 from 2,847 reviews</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="reveal card-hover bg-surface rounded-2xl p-6" style="--i:0">
+                    <div class="flex items-center gap-1 mb-4">
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                    </div>
+                    <p class="text-sm text-neutral-300 leading-relaxed mb-6">"I couldn't believe it when I got the notification! $850 was in my CashApp the same day. This is 100% legit. I used it to pay off my electricity bill. Thank you so much!"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/reviewer-sarah/48/48.jpg" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-semibold">Sarah M.</div>
+                            <div class="text-xs text-neutral-500">Won June 2025</div>
+                        </div>
+                        <div class="ml-auto">
+                            <iconify-icon icon="mdi:check-decagram" class="text-cashapp text-lg"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="reveal card-hover bg-surface rounded-2xl p-6" style="--i:1">
+                    <div class="flex items-center gap-1 mb-4">
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                    </div>
+                    <p class="text-sm text-neutral-300 leading-relaxed mb-6">"My brother told me about this giveaway and I thought it was fake. But I entered anyway and WON! The $850 came through instantly. I'm telling everyone I know about this."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/reviewer-james/48/48.jpg" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-semibold">James T.</div>
+                            <div class="text-xs text-neutral-500">Won May 2025</div>
+                        </div>
+                        <div class="ml-auto">
+                            <iconify-icon icon="mdi:check-decagram" class="text-cashapp text-lg"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="reveal card-hover bg-surface rounded-2xl p-6" style="--i:2">
+                    <div class="flex items-center gap-1 mb-4">
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                    </div>
+                    <p class="text-sm text-neutral-300 leading-relaxed mb-6">"Third time entering and I finally won! The process was so smooth. Filled the form, got the email, and boom — $850 in my CashApp. Best giveaway on the internet, hands down!"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/reviewer-maria/48/48.jpg" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-semibold">Maria L.</div>
+                            <div class="text-xs text-neutral-500">Won May 2025</div>
+                        </div>
+                        <div class="ml-auto">
+                            <iconify-icon icon="mdi:check-decagram" class="text-cashapp text-lg"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 4 -->
+                <div class="reveal card-hover bg-surface rounded-2xl p-6" style="--i:3">
+                    <div class="flex items-center gap-1 mb-4">
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star-half-full" class="star"></iconify-icon>
+                    </div>
+                    <p class="text-sm text-neutral-300 leading-relaxed mb-6">"Used the money for my college textbooks. Saved me from taking out a small loan. Genuinely grateful for this opportunity. Would recommend to anyone — just enter, you never know!"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/reviewer-derek/48/48.jpg" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-semibold">Derek R.</div>
+                            <div class="text-xs text-neutral-500">Won April 2025</div>
+                        </div>
+                        <div class="ml-auto">
+                            <iconify-icon icon="mdi:check-decagram" class="text-cashapp text-lg"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 5 -->
+                <div class="reveal card-hover bg-surface rounded-2xl p-6" style="--i:4">
+                    <div class="flex items-center gap-1 mb-4">
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                    </div>
+                    <p class="text-sm text-neutral-300 leading-relaxed mb-6">"I was skeptical at first but decided to try. Got selected within 2 weeks! The $850 was deposited right away. This is the real deal, no scams here. Five stars all the way!"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/reviewer-keisha/48/48.jpg" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-semibold">Keisha W.</div>
+                            <div class="text-xs text-neutral-500">Won April 2025</div>
+                        </div>
+                        <div class="ml-auto">
+                            <iconify-icon icon="mdi:check-decagram" class="text-cashapp text-lg"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 6 -->
+                <div class="reveal card-hover bg-surface rounded-2xl p-6" style="--i:5">
+                    <div class="flex items-center gap-1 mb-4">
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                        <iconify-icon icon="mdi:star" class="star"></iconify-icon>
+                    </div>
+                    <p class="text-sm text-neutral-300 leading-relaxed mb-6">"Won on my first try! Used the bonus entries from sharing and it worked. Got the money the same day the giveaway ended. Absolutely amazing experience from start to finish."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/reviewer-alex/48/48.jpg" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-semibold">Alex P.</div>
+                            <div class="text-xs text-neutral-500">Won March 2025</div>
+                        </div>
+                        <div class="ml-auto">
+                            <iconify-icon icon="mdi:check-decagram" class="text-cashapp text-lg"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== COMMENT BOX SECTION ========== -->
+    <section class="py-24 px-6 relative">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-gold mb-4">Community</p>
+                <h2 class="reveal font-display text-4xl sm:text-5xl font-bold tracking-tight" style="transition-delay: 0.1s;">
+                    Latest <span class="gradient-text">Comments</span>
+                </h2>
+            </div>
+
+            <!-- Comment input -->
+            <div class="reveal card-hover bg-surface rounded-2xl p-6 mb-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center shrink-0">
+                        <iconify-icon icon="mdi:account" class="text-gold"></iconify-icon>
+                    </div>
+                    <div class="flex-1">
+                        <textarea id="commentInput" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 resize-none focus:outline-none focus:border-gold/30 transition-colors duration-300" rows="3" placeholder="Write a comment..."></textarea>
+                        <div class="flex items-center justify-between mt-3">
+                            <div class="flex items-center gap-3">
+                                <button class="text-neutral-500 hover:text-gold transition-colors duration-300">
+                                    <iconify-icon icon="mdi:emoticon-happy-outline" class="text-xl"></iconify-icon>
+                                </button>
+                                <button class="text-neutral-500 hover:text-gold transition-colors duration-300">
+                                    <iconify-icon icon="mdi:camera-outline" class="text-xl"></iconify-icon>
+                                </button>
+                            </div>
+                            <button onclick="postComment()" class="shine-btn bg-cashapp text-black px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-cashdark transition-all duration-300">
+                                Post
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comments list -->
+            <div id="commentsList" class="space-y-4">
+                <div class="comment-item reveal card-hover bg-surface rounded-2xl p-5" style="--i:0">
+                    <div class="flex items-center gap-3 mb-3">
+                        <img src="https://picsum.photos/seed/comm-mike/40/40.jpg" class="w-9 h-9 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-semibold">Mike Johnson</div>
+                            <div class="text-[10px] text-neutral-500">2 hours ago</div>
+                        </div>
+                        <div class="ml-auto flex items-center gap-1 text-xs text-neutral-500">
+                            <iconify-icon icon="mdi:thumb-up-outline" class="text-sm"></iconify-icon> 24
+                        </div>
+                    </div>
+                    <p class="text-sm text-neutral-300 leading-relaxed">Just entered! Fingers crossed 🤞 This would really help with my rent this month.</p>
+                </div>
+
+                <div class="comment-item reveal card-hover bg-surface rounded-2xl p-5" style="--i:1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <img src="https://picsum.photos/seed/comm-lisa/40/40.jpg" class="w-9 h-9 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-semibold">Lisa Chen</div>
+                            <div class="text-[10px] text-neutral-500">5 hours ago</div>
+                        </div>
+                        <div class="ml-auto flex items-center gap-1 text-xs text-neutral-500">
+                            <iconify-icon icon="mdi:thumb-up-outline" class="text-sm"></iconify-icon> 47
+                        </div>
+                    </div>
+                    <p class="text-sm text-neutral-300 leading-relaxed">I won last month!! The money was in my account the same day. This is legit everyone, don't miss out!! 🎉🎉</p>
+                </div>
+
+                <div class="comment-item reveal card-hover bg-surface rounded-2xl p-5" style="--i:2">
+                    <div class="flex items-center gap-3 mb-3">
+                        <img src="https://picsum.photos/seed/comm-tyrone/40/40.jpg" class="w-9 h-9 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-semibold">Tyrone Davis</div>
+                            <div class="text-[10px] text-neutral-500">8 hours ago</div>
+                        </div>
+                        <div class="ml-auto flex items-center gap-1 text-xs text-neutral-500">
+                            <iconify-icon icon="mdi:thumb-up-outline" class="text-sm"></iconify-icon> 18
+                        </div>
+                    </div>
+                    <p class="text-sm text-neutral-300 leading-relaxed">Shared with like 20 people for the bonus entries lol. Increasing my odds! 💪</p>
+                </div>
+
+                <div class="comment-item reveal card-hover bg-surface rounded-2xl p-5" style="--i:3">
+                    <div class="flex items-center gap-3 mb-3">
+                        <img src="https://picsum.photos/seed/comm-emily/40/40.jpg" class="w-9 h-9 rounded-full object-cover">
+                        <div>
+                            <div class="text-sm font-semibold">Emily Roberts</div>
+                            <div class="text-[10px] text-neutral-500">12 hours ago</div>
+                        </div>
+                        <div class="ml-auto flex items-center gap-1 text-xs text-neutral-500">
+                            <iconify-icon icon="mdi:thumb-up-outline" class="text-sm"></iconify-icon> 31
+                        </div>
+                    </div>
+                    <p class="text-sm text-neutral-300 leading-relaxed">Second time entering. Didn't win last time but I'm not giving up! Good luck to everyone 🍀</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FAQ SECTION ========== -->
+    <section id="faq" class="py-24 px-6 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-gold/[0.015] to-transparent"></div>
+        <div class="relative max-w-3xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-gold mb-4">Got Questions?</p>
+                <h2 class="reveal font-display text-4xl sm:text-5xl font-bold tracking-tight" style="transition-delay: 0.1s;">
+                    Frequently <span class="gradient-text">Asked</span>
+                </h2>
+            </div>
+
+            <div class="space-y-3">
+                <div class="reveal faq-item card-hover bg-surface rounded-xl overflow-hidden" style="--i:0">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                        <span class="text-sm font-semibold pr-4">Is this giveaway really free?</span>
+                        <iconify-icon icon="mdi:plus" class="faq-icon text-gold text-xl shrink-0"></iconify-icon>
+                    </button>
+                    <div class="faq-answer px-6 text-sm text-neutral-400 leading-relaxed">
+                        Yes, absolutely! Our CashApp gift card giveaway is 100% free to enter. No purchase is necessary, and you will never be asked to pay any fees or provide payment information to participate.
+                    </div>
+                </div>
+
+                <div class="reveal faq-item card-hover bg-surface rounded-xl overflow-hidden" style="--i:1">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                        <span class="text-sm font-semibold pr-4">How are winners selected?</span>
+                        <iconify-icon icon="mdi:plus" class="faq-icon text-gold text-xl shrink-0"></iconify-icon>
+                    </button>
+                    <div class="faq-answer px-6 text-sm text-neutral-400 leading-relaxed">
+                        Winners are selected randomly using a certified random number generator. Each entry has an equal chance of winning. Bonus entries from sharing increase your individual odds but don't affect the fairness of the selection process.
+                    </div>
+                </div>
+
+                <div class="reveal faq-item card-hover bg-surface rounded-xl overflow-hidden" style="--i:2">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                        <span class="text-sm font-semibold pr-4">How will I receive the $850 if I win?</span>
+                        <iconify-icon icon="mdi:plus" class="faq-icon text-gold text-xl shrink-0"></iconify-icon>
+                    </button>
+                    <div class="faq-answer px-6 text-sm text-neutral-400 leading-relaxed">
+                        The $850 is credited directly to the CashApp account associated with the $Cashtag you provide during entry. Winners receive the funds within 24 hours of selection, along with a confirmation email.
+                    </div>
+                </div>
+
+                <div class="reveal faq-item card-hover bg-surface rounded-xl overflow-hidden" style="--i:3">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                        <span class="text-sm font-semibold pr-4">Can I enter more than once?</span>
+                        <iconify-icon icon="mdi:plus" class="faq-icon text-gold text-xl shrink-0"></iconify-icon>
+                    </button>
+                    <div class="faq-answer px-6 text-sm text-neutral-400 leading-relaxed">
+                        You can only submit one direct entry per giveaway period. However, you can earn up to 5 bonus entries by sharing the giveaway with friends through your unique referral link. Each friend who enters gives you one additional entry.
+                    </div>
+                </div>
+
+                <div class="reveal faq-item card-hover bg-surface rounded-xl overflow-hidden" style="--i:4">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                        <span class="text-sm font-semibold pr-4">Is my personal information safe?</span>
+                        <iconify-icon icon="mdi:plus" class="faq-icon text-gold text-xl shrink-0"></iconify-icon>
+                    </button>
+                    <div class="faq-answer px-6 text-sm text-neutral-400 leading-relaxed">
+                        We take privacy seriously. Your data is encrypted using industry-standard SSL/TLS protocols. We never sell or share your information with third parties. Only the minimum information needed (name, email, $Cashtag) is collected.
+                    </div>
+                </div>
+
+                <div class="reveal faq-item card-hover bg-surface rounded-xl overflow-hidden" style="--i:5">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                        <span class="text-sm font-semibold pr-4">When does the giveaway end?</span>
+                        <iconify-icon icon="mdi:plus" class="faq-icon text-gold text-xl shrink-0"></iconify-icon>
+                    </button>
+                    <div class="faq-answer px-6 text-sm text-neutral-400 leading-relaxed">
+                        The current giveaway ends in exactly 2 days from the countdown timer shown at the top of this page. Winners are announced within 6 hours after the giveaway closes. Make sure to enter before time runs out!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FORM SECTION ========== -->
+    <section id="claim" class="py-24 px-6 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full bg-cashapp/5 blur-[120px]"></div>
+        </div>
+        <div class="relative max-w-2xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-gold mb-4">Don't Miss Out</p>
+                <h2 class="reveal font-display text-4xl sm:text-5xl font-bold tracking-tight" style="transition-delay: 0.1s;">
+                    Claim Your <span class="green-gradient-text">$850</span> Now
+                </h2>
+                <p class="reveal text-neutral-400 text-sm mt-4 max-w-md mx-auto" style="transition-delay: 0.15s;">Fill in your details below to enter the giveaway. It takes less than 30 seconds.</p>
+            </div>
+
+            <div class="reveal-scale">
+                <form id="giveawayForm" class="bg-surface border border-white/5 rounded-2xl p-8 sm:p-10 space-y-6" onsubmit="return handleSubmit(event)">
+                    <!-- Name -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-2">Full Name</label>
+                        <div class="relative">
+                            <iconify-icon icon="mdi:account-outline" class="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500"></iconify-icon>
+                            <input type="text" required placeholder="John Doe" class="w-full bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-gold/40 transition-all duration-300">
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-2">Email Address</label>
+                        <div class="relative">
+                            <iconify-icon icon="mdi:email-outline" class="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500"></iconify-icon>
+                            <input type="email" required placeholder="john@example.com" class="w-full bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-gold/40 transition-all duration-300">
+                        </div>
+                    </div>
+
+                    <!-- Cashtag -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-2">CashApp $Cashtag</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 font-semibold text-sm">$</span>
+                            <input type="text" required placeholder="JohnDoe123" class="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-gold/40 transition-all duration-300">
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-2">Phone Number <span class="text-neutral-600">(Optional)</span></label>
+                        <div class="relative">
+                            <iconify-icon icon="mdi:phone-outline" class="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500"></iconify-icon>
+                            <input type="tel" placeholder="+1 (555) 000-0000" class="w-full bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-gold/40 transition-all duration-300">
+                        </div>
+                    </div>
+
+                    <!-- Agreement -->
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" required id="agree" class="mt-1 accent-[#C7A368] w-4 h-4 rounded">
+                        <label for="agree" class="text-xs text-neutral-500 leading-relaxed cursor-pointer">I agree to the <a href="https://www.af9m8trk.com/S1C11N8N/5JY122KX/?s1=parvin" class="text-gold hover:underline">Terms & Conditions</a> and <a href="https://www.af9m8trk.com/S1C11N8N/5JY122KX/?s1=parvin" class="text-gold hover:underline">Privacy Policy</a>. I understand this is a giveaway entry and no purchase is required.</label>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="shine-btn w-full bg-cashapp text-black py-4 rounded-xl font-bold text-sm uppercase tracking-widest hover:bg-cashdark transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(0,210,74,0.3)] flex items-center justify-center gap-2">
+                        <iconify-icon icon="mdi:gift-outline" class="text-lg"></iconify-icon>
+                        <a href="https://www.af9m8trk.com/S1C11N8N/5JY122KX/?s1=parvin">Enter Giveaway Now</a>
+                    </button>
+
+                    <p class="text-center text-[10px] text-neutral-600">
+                        <iconify-icon icon="mdi:lock-outline" class="align-middle"></iconify-icon>
+                        Your information is encrypted and secure. We never share your data.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="border-t border-white/5 py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-10 mb-12">
+                <div class="md:col-span-2">
+                    <a href="#" class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-cashapp flex items-center justify-center">
+                            <iconify-icon icon="simple-icons:cashapp" class="text-black text-lg"></iconify-icon>
+                        </div>
+                        <span class="font-display font-bold text-lg tracking-tight">CashApp<span class="text-gold">Giveaway</span></span>
+                    </a>
+                    <p class="text-sm text-neutral-500 leading-relaxed max-w-sm mb-6">The #1 trusted CashApp giveaway platform. Join thousands of winners who have received free gift cards through our verified monthly giveaways.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-10 h-10 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center text-neutral-500 hover:text-cashapp hover:border-cashapp/30 transition-all duration-300">
+                            <iconify-icon icon="mdi:twitter" class="text-lg"></iconify-icon>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center text-neutral-500 hover:text-cashapp hover:border-cashapp/30 transition-all duration-300">
+                            <iconify-icon icon="mdi:instagram" class="text-lg"></iconify-icon>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center text-neutral-500 hover:text-cashapp hover:border-cashapp/30 transition-all duration-300">
+                            <iconify-icon icon="mdi:facebook" class="text-lg"></iconify-icon>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center text-neutral-500 hover:text-cashapp hover:border-cashapp/30 transition-all duration-300">
+                            <iconify-icon icon="mdi:youtube" class="text-lg"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="https://www.af9m8trk.com/S1C11N8N/5JY122KX/?s1=parvin" class="text-sm text-neutral-500 hover:text-gold transition-colors duration-300">How It Works</a></li>
+                        <li><a href="#reviews" class="text-sm text-neutral-500 hover:text-gold transition-colors duration-300">Winner Reviews</a></li>
+                        <li><a href="#faq" class="text-sm text-neutral-500 hover:text-gold transition-colors duration-300">FAQ</a></li>
+                        <li><a href="https://www.af9m8trk.com/S1C11N8N/5JY122KX/?s1=parvin" class="text-sm text-neutral-500 hover:text-gold transition-colors duration-300">Enter Giveaway</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-4">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-neutral-500 hover:text-gold transition-colors duration-300">Terms of Service</a></li>
+                        <li><a href="#" class="text-sm text-neutral-500 hover:text-gold transition-colors duration-300">Privacy Policy</a></li>
+                        <li><a href="#" class="text-sm text-neutral-500 hover:text-gold transition-colors duration-300">Cookie Policy</a></li>
+                        <li><a href="#" class="text-sm text-neutral-500 hover:text-gold transition-colors duration-300">Disclaimers</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-neutral-600">&copy; 2025 CashAppGiveaway. All rights reserved. Not affiliated with Block, Inc.</p>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-1.5 text-xs text-neutral-600">
+                        <iconify-icon icon="mdi:shield-check" class="text-cashapp text-sm"></iconify-icon>
+                        SSL Secured
+                    </div>
+                    <div class="flex items-center gap-1.5 text-xs text-neutral-600">
+                        <iconify-icon icon="mdi:lock-outline" class="text-cashapp text-sm"></iconify-icon>
+                        Encrypted
+                    </div>
+                    <div class="flex items-center gap-1.5 text-xs text-neutral-600">
+                        <iconify-icon icon="mdi:check-circle-outline" class="text-cashapp text-sm"></iconify-icon>
+                        Verified
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // === COUNTDOWN TIMER ===
+        function initCountdown() {
+            const endDate = new Date();
+            endDate.setDate(endDate.getDate() + 2);
+            endDate.setHours(23, 59, 59, 999);
+
+            function update() {
+                const now = new Date();
+                const diff = endDate - now;
+
+                if (diff <= 0) {
+                    document.getElementById('cd-days').textContent = '00';
+                    document.getElementById('cd-hours').textContent = '00';
+                    document.getElementById('cd-mins').textContent = '00';
+                    document.getElementById('cd-secs').textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+            }
+
+            update();
+            setInterval(update, 1000);
+        }
+        initCountdown();
+
+        // === SCROLL ANIMATIONS ===
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+            observer.observe(el);
+        });
+
+        // === HEADER SCROLL EFFECT ===
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(5,5,5,0.85)';
+                header.style.backdropFilter = 'blur(12px)';
+                header.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+            } else {
+                header.style.background = 'transparent';
+                header.style.backdropFilter = 'none';
+                header.style.borderBottom = 'none';
+            }
+        });
+
+        // === MOBILE MENU ===
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.innerHTML = menuOpen
+                ? '<iconify-icon icon="mdi:close" class="text-2xl"></iconify-icon>'
+                : '<iconify-icon icon="mdi:menu" class="text-2xl"></iconify-icon>';
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuOpen = false;
+                mobileMenuBtn.innerHTML = '<iconify-icon icon="mdi:menu" class="text-2xl"></iconify-icon>';
+            });
+        });
+
+        // === FAQ TOGGLE ===
+        function toggleFaq(btn) {
+            const answer = btn.nextElementSibling;
+            const icon = btn.querySelector('.faq-icon');
+            const isOpen = answer.classList.contains('open');
+
+            // Close all
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+            document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotated'));
+
+            if (!isOpen) {
+                answer.classList.add('open');
+                icon.classList.add('rotated');
+            }
+        }
+
+        // === TOAST ===
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        // === COMMENT POST ===
+        function postComment() {
+            const input = document.getElementById('commentInput');
+            const text = input.value.trim();
+            if (!text) {
+                showToast('Please write a comment first!');
+                return;
+            }
+
+            const commentHTML = `
+                <div class="comment-item card-hover bg-surface rounded-2xl p-5" style="animation: fadeInUp 0.5s ease forwards;">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-9 h-9 rounded-full bg-gold/20 flex items-center justify-center shrink-0">
+                            <iconify-icon icon="mdi:account" class="text-gold text-sm"></iconify-icon>
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold">You</div>
+                            <div class="text-[10px] text-neutral-500">Just now</div>
+                        </div>
+                        <div class="ml-auto flex items-center gap-1 text-xs text-neutral-500">
+                            <iconify-icon icon="mdi:thumb-up-outline" class="text-sm"></iconify-icon> 0
+                        </div>
+                    </div>
+                    <p class="text-sm text-neutral-300 leading-relaxed">${text.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
+                </div>
+            `;
+
+            const list = document.getElementById('commentsList');
+            list.insertAdjacentHTML('afterbegin', commentHTML);
+            input.value = '';
+            showToast('Comment posted successfully!');
+        }
+
+        // === FORM SUBMIT ===
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalHTML = btn.innerHTML;
+
+            btn.innerHTML = '<iconify-icon icon="mdi:loading" class="text-lg animate-spin"></iconify-icon> Processing...';
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                btn.innerHTML = '<iconify-icon icon="mdi:check-circle" class="text-lg"></iconify-icon> Entry Submitted!';
+                btn.style.background = '#C7A368';
+                btn.style.opacity = '1';
+                showToast('🎉 You have been entered into the giveaway!');
+
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.disabled = false;
+                    btn.style.background = '';
+                    e.target.reset();
+                }, 4000);
+            }, 2500);
+
+            return false;
+        }
+
+        // === COUNTER ANIMATION ===
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.target);
+                    const suffix = el.dataset.suffix || '';
+                    const duration = 2000;
+                    const start = performance.now();
+
+                    function animate(now) {
+                        const elapsed = now - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const current = Math.floor(eased * target);
+
+                        if (target >= 100000) {
+                            el.textContent = (current / 1000).toFixed(0) + 'K' + suffix;
+                        } else if (target >= 1000) {
+                            el.textContent = current.toLocaleString() + suffix;
+                        } else {
+                            el.textContent = current + suffix;
+                        }
+
+                        if (progress < 1) requestAnimationFrame(animate);
+                    }
+
+                    requestAnimationFrame(animate);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+        // === SMOOTH SCROLL ===
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // === SPOTS COUNTDOWN (fake decreasing) ===
+        let spots = 127;
+        setInterval(() => {
+            if (spots > 12) {
+                spots -= Math.floor(Math.random() * 2);
+                document.getElementById('spots-left').textContent = spots;
+            }
+        }, 15000);
+    </script>
+</body>
+</html>
